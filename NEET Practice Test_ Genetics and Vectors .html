@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEET Practice Test: Genetics and Vectors</title>
+<meta name="claude:search" content="An online NEET practice test with 40 multiple-choice questions: 20 on genetics (biology) and 20 on vectors (physics). Candidates enter their name, answer with screen-leave monitoring, and get a score at submission with +4 for correct and −1 for wrong answers, plus a review of every answer. Similar to a mock test or OMR-style exam.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14243a;--mute:#5a6b82;--line:#d3dce8;--accent:#1f4e8c;--ok:#1b7f4b;--bad:#b3261e;--mark:#b7791f;--okbg:#e3f4ea;--badbg:#fbe7e5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1824;--card:#172435;--ink:#e6edf6;--mute:#9db0c7;--line:#2b3b52;--accent:#7fb0ee;--ok:#5fd394;--bad:#ff8a80;--mark:#f0b45a;--okbg:#12301f;--badbg:#3a1a18}}
+:root[data-theme="dark"]{--bg:#0f1824;--card:#172435;--ink:#e6edf6;--mute:#9db0c7;--line:#2b3b52;--accent:#7fb0ee;--ok:#5fd394;--bad:#ff8a80;--mark:#f0b45a;--okbg:#12301f;--badbg:#3a1a18}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+h1{font:700 1.35rem/1.25 Georgia,"Times New Roman",serif;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:9px 14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pri{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pri{color:#0f1824}}
+:root[data-theme="dark"] .pri{color:#0f1824}
+input[type=text]{font:inherit;width:100%;max-width:360px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+ul.rules{padding-left:20px;margin:10px 0 16px}
+.err{color:var(--bad);min-height:1.4em;margin:6px 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin-bottom:12px}
+.wc{font-weight:600}.wc.hot{color:var(--bad)}
+.grid{display:grid;grid-template-columns:1fr 270px;gap:12px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.sec{color:var(--mute);font-size:.9rem;margin-bottom:6px}
+.qt{font-size:1.08rem;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:8px;padding:10px 12px}
+.bub{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-size:.85rem;font-weight:600}
+.opt.on{border-color:var(--accent);background:var(--bg)}
+.opt.on .bub{background:var(--accent);border-color:var(--accent);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pal button{padding:6px 0;font-size:.9rem}
+.pal .ans{background:var(--ok);border-color:var(--ok);color:#fff}
+.pal .seen{border-color:var(--bad);color:var(--bad)}
+.pal .mk{box-shadow:inset 0 0 0 3px var(--mark)}
+.pal .cur{outline:3px solid var(--accent);outline-offset:1px}
+.leg{font-size:.82rem;color:var(--mute);margin-top:10px}
+.score{text-align:center;padding:22px 10px}
+.big{font:700 3.4rem/1 Georgia,serif}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:6px;padding:10px;text-align:center}.stat b{display:block;font-size:1.3rem}
+.rv{border:1px solid var(--line);border-left:6px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:8px;background:var(--card)}
+.rv.c{border-left-color:var(--ok)}.rv.w{border-left-color:var(--bad)}.rv.s{border-left-color:var(--mark)}
+.rv small{color:var(--mute)}
+textarea{width:100%;min-height:86px;font:.85rem ui-monospace,Menlo,Consolas,monospace;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:9}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="start" class="card">
+<h1>NEET Practice Test: Genetics and Vectors</h1>
+<p class="sub">40 questions · Genetics (Q1–20) and Vectors (Q21–40)</p>
+<ul class="rules">
+<li>Correct answer: +4 marks. Wrong answer: −1 mark. Unanswered: 0. Maximum: 160.</li>
+<li>You can change answers, mark questions for review, and jump to any question.</li>
+<li>Stay on this screen. Switching tabs or apps counts as malpractice: you get a warning each time, and the test submits automatically the 3rd time.</li>
+<li>Your score appears right after you submit.</li>
+</ul>
+<label for="nm"><b>Your full name</b></label><br>
+<input id="nm" type="text" autocomplete="name" maxlength="60">
+<div class="err" id="serr" role="alert"></div>
+<button class="pri" id="go">Start test</button>
+</section>
+
+<section id="test" hidden>
+<div class="bar"><span id="who"></span><span class="wc" id="wc">Warnings: 0/3</span><button class="pri" id="sub">Submit test</button></div>
+<div class="grid">
+<div class="card">
+<div class="sec" id="sec"></div>
+<p class="qt" id="qt"></p>
+<div id="opts"></div>
+<div class="nav">
+<button id="pv">Previous</button><button id="nx">Next</button>
+<button id="clr">Clear answer</button><button id="mk">Mark for review</button>
+</div>
+</div>
+<aside class="card">
+<div class="pal" id="pal"></div>
+<div class="leg">Green: answered · Red outline: seen, not answered · Gold border: marked for review</div>
+</aside>
+</div>
+</section>
+
+<section id="res" hidden>
+<div class="card score">
+<div id="rn" class="sub"></div>
+<div class="big" id="rs"></div>
+<div class="sub">out of 160</div>
+<div class="stats" id="st"></div>
+</div>
+<div class="card" style="margin-top:12px">
+<b>Send your result to your teacher</b>
+<p class="sub">Copy this text or share it on WhatsApp, and send it to your teacher.</p>
+<textarea id="rt" readonly></textarea>
+<div class="nav"><button class="pri" id="cp">Copy result</button><a id="wa" target="_blank" rel="noopener"><button type="button">Share on WhatsApp</button></a></div>
+<div class="err" id="cm" style="color:var(--ok)"></div>
+</div>
+<h2 style="font:700 1.15rem Georgia,serif;margin:18px 0 8px">Answer review</h2>
+<div id="rv"></div>
+</section>
+
+</div>
+<div class="ov" id="wv" hidden role="alertdialog" aria-live="assertive"><div class="card" style="max-width:400px;border-color:var(--bad)"><b style="color:var(--bad)">Malpractice warning</b><p id="wt"></p><button class="pri" id="wok">Return to test</button></div></div>
+<div class="ov" id="ov" hidden><div class="card" style="max-width:380px"><p id="ovt" style="margin-top:0"></p><div class="nav"><button id="ovn">Keep working</button><button class="pri" id="ovy">Submit now</button></div></div></div>
+
+<script>
+const Q=[
+["The F<sub>2</sub> phenotypic ratio in incomplete dominance is:",["3:1","1:2:1","9:3:3:1","1:1"],1],
+["A test cross is made by crossing F<sub>1</sub> with:",["homozygous dominant","homozygous recessive","heterozygous","F<sub>2</sub>"],1],
+["The F<sub>2</sub> phenotypic ratio of a dihybrid cross is:",["9:3:3:1","1:2:1","3:1","1:1:1:1"],0],
+["Parents with blood groups A and B have a child with group O. Their genotypes are:",["I<sup>A</sup>I<sup>A</sup> × I<sup>B</sup>I<sup>B</sup>","I<sup>A</sup>i × I<sup>B</sup>i","I<sup>A</sup>i × I<sup>B</sup>I<sup>B</sup>","I<sup>A</sup>I<sup>B</sup> × ii"],1],
+["A carrier mother marries a normal man. The chance of haemophilia in sons is:",["0%","25%","50%","100%"],2],
+["Turner’s syndrome has the karyotype:",["47, XXY","45, XO","47, XXX","47, +21"],1],
+["Klinefelter’s syndrome has the karyotype:",["45, XO","47, XXY","47, XYY","46, XX"],1],
+["Down’s syndrome is caused by:",["trisomy 21","trisomy 18","monosomy X","trisomy 13"],0],
+["Sickle cell anaemia results from the substitution of which amino acid at the 6th position of the β-chain?",["Val by Glu","Glu by Val","Gly by Ala","Lys by Glu"],1],
+["Hershey and Chase used which radioisotopes to label DNA and protein respectively?",["<sup>32</sup>P and <sup>35</sup>S","<sup>15</sup>N and <sup>14</sup>N","<sup>14</sup>C and <sup>3</sup>H","<sup>35</sup>S and <sup>32</sup>P"],0],
+["In the Meselson–Stahl experiment, <sup>15</sup>N-labelled <i>E. coli</i> were shifted to <sup>14</sup>N medium. After two generations, the DNA was:",["all hybrid","all light","50% light, 50% hybrid","all heavy"],2],
+["Okazaki fragments are joined by:",["DNA polymerase","helicase","DNA ligase","primase"],2],
+["The start codon and the stop codons are, respectively:",["AUG; UAA, UAG, UGA","UAA; AUG","GUG; UAG","AUG; AAA"],0],
+["In the lac operon, the inducer is:",["glucose","lactose / allolactose","repressor","β-galactosidase"],1],
+["Phenylketonuria is inherited as:",["autosomal recessive","autosomal dominant","X-linked recessive","Y-linked"],0],
+["Genes show a lower recombination frequency when they are:",["far apart","on different chromosomes","tightly linked","on sex chromosomes"],2],
+["One gene affecting multiple traits is called:",["epistasis","pleiotropy","codominance","polygenic inheritance"],1],
+["For a polygenic trait controlled by 3 gene pairs, the number of phenotypic classes is:",["3","5","7","9"],2],
+["DNA fingerprinting is based on:",["VNTRs","rRNA","histones","plasmids"],0],
+["The Human Genome Project found that the human genome has about:",["3 billion bp","30 million bp","3 million bp","300 billion bp"],0],
+["Two equal vectors of magnitude A act at 60°. The resultant is:",["A","√2 A","√3 A","2A"],2],
+["The maximum and minimum resultants of 3 N and 4 N forces are:",["7 N, 1 N","5 N, 1 N","7 N, 0","12 N, 1 N"],0],
+["If A·B = 0, the two vectors are:",["parallel","perpendicular","antiparallel","equal"],1],
+["For |A| = 3, |B| = 4 and angle 30° between them, |A × B| =",["6","12","6√3","3"],0],
+["The angle between A = î + ĵ and B = î − ĵ is:",["0°","45°","90°","180°"],2],
+["The unit vector along 3î + 4ĵ is:",["(3î+4ĵ)/5","(3î+4ĵ)/7","3î+4ĵ","(4î+3ĵ)/5"],0],
+["The magnitude of 2î + 3ĵ + 6k̂ is:",["5","7","11","49"],1],
+["The horizontal range of a projectile (same speed) is maximum at an angle of:",["30°","45°","60°","90°"],1],
+["Two projectiles are launched at θ and (90° − θ) with the same speed. The ratio of their maximum heights is:",["tan θ","tan<sup>2</sup>θ","cot θ","1"],1],
+["A boat steers perpendicular to the bank at 5 m/s in a river flowing at 3 m/s, 100 m wide. The crossing time and drift are:",["20 s, 60 m","25 s, 75 m","20 s, 100 m","33 s, 60 m"],0],
+["A man walks at 4 km/h in rain falling vertically at 3 km/h. The speed of rain relative to him is:",["1 km/h","5 km/h","7 km/h","12 km/h"],1],
+["If r = î and F = ĵ, the torque r × F is:",["k̂","−k̂","0","î"],0],
+["The work done by F = 2î + 3ĵ over a displacement d = 4î is:",["8 J","12 J","20 J","0"],0],
+["Three vectors represented by the sides of a triangle taken in the same order have a resultant that is:",["maximum","zero","twice one side","cannot say"],1],
+["If |A| = |B|, then (A + B) is ______ to (A − B):",["parallel","perpendicular","antiparallel","at 45°"],1],
+["A × A =",["A<sup>2</sup>","1","0 (null vector)","2A"],2],
+["A vector of magnitude 10 units at 30° to the x-axis has x and y components:",["5√3, 5","5, 5√3","10, 0","5, 5"],0],
+["The resultant of 8 N and 6 N forces acting at 90° is:",["2 N","10 N","14 N","48 N"],1],
+["If |A + B| = |A − B|, the angle between A and B is:",["0°","90°","180°","45°"],1],
+["A projectile launched at 45° with speed 20 m/s (g = 10 m/s<sup>2</sup>) has a range of:",["20 m","40 m","10 m","80 m"],1]
+];
+const L="abcd",$=id=>document.getElementById(id);
+const S={i:0,a:Array(40).fill(-1),m:Array(40).fill(false),v:Array(40).fill(false),name:"",warn:0,last:0,done:false};
+const sec=i=>i<20?"Section A: Genetics":"Section B: Vectors";
+function pal(){const p=$("pal");p.innerHTML="";Q.forEach((_,i)=>{const b=document.createElement("button");b.textContent=i+1;
+b.className=(S.a[i]>=0?"ans ":S.v[i]?"seen ":"")+(S.m[i]?"mk ":"")+(i==S.i?"cur":"");b.setAttribute("aria-label","Question "+(i+1));b.onclick=()=>show(i);p.appendChild(b)})}
+function show(i){S.i=i;S.v[i]=true;const q=Q[i];$("sec").textContent=sec(i)+" · Question "+(i+1)+" of 40";$("qt").innerHTML=q[0];
+const o=$("opts");o.innerHTML="";q[1].forEach((t,k)=>{const b=document.createElement("button");b.className="opt"+(S.a[i]==k?" on":"");
+b.innerHTML='<span class="bub">'+L[k].toUpperCase()+'</span><span>'+t+'</span>';b.onclick=()=>{S.a[i]=k;show(i)};o.appendChild(b)});
+$("mk").textContent=S.m[i]?"Remove mark":"Mark for review";$("pv").disabled=i==0;$("nx").disabled=i==39;pal()}
+function leave(){if(S.done||$("test").hidden)return;const n=Date.now();if(n-S.last<1500)return;S.last=n;S.warn++;$("wc").textContent="Warnings: "+S.warn+"/3";$("wc").classList.add("hot");
+if(S.warn>=3){finish(true);return}
+const r=3-S.warn;$("wt").textContent="Warning "+S.warn+" of 3: you left the test screen. This is treated as malpractice. If you leave "+r+" more time"+(r>1?"s":"")+", your test will be submitted automatically.";$("wv").hidden=false}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)leave()});
+window.addEventListener("blur",leave);
+$("wok").onclick=()=>$("wv").hidden=true;
+$("go").onclick=()=>{const n=$("nm").value.trim();if(!n){$("serr").textContent="Enter your name to start the test.";$("nm").focus();return}
+S.name=n;$("who").textContent=n;$("start").hidden=true;$("test").hidden=false;show(0)};
+$("pv").onclick=()=>show(S.i-1);$("nx").onclick=()=>show(S.i+1);
+$("clr").onclick=()=>{S.a[S.i]=-1;show(S.i)};$("mk").onclick=()=>{S.m[S.i]=!S.m[S.i];show(S.i)};
+$("sub").onclick=()=>{const n=S.a.filter(x=>x>=0).length,r=S.m.filter(Boolean).length;
+$("ovt").textContent="You answered "+n+" of 40 questions"+(r?" and marked "+r+" for review":"")+". You can’t change answers after submitting.";$("ov").hidden=false};
+$("ovn").onclick=()=>$("ov").hidden=true;$("ovy").onclick=()=>finish();
+function finish(auto){if(S.done)return;S.done=true;$("ov").hidden=true;$("wv").hidden=true;$("test").hidden=true;$("res").hidden=false;window.scrollTo(0,0);
+let c=0,w=0,sk=0,g=0,v=0;const rv=$("rv");
+Q.forEach((q,i)=>{const a=S.a[i],ok=a==q[2];let cls="s",lab="Not answered";
+if(a<0)sk++;else if(ok){c++;cls="c";lab="Correct (+4)";i<20?g+=4:v+=4}else{w++;cls="w";lab="Wrong (−1)";i<20?g-=1:v-=1}
+const d=document.createElement("div");d.className="rv "+cls;
+d.innerHTML='<b>Q'+(i+1)+'.</b> '+q[0]+'<br><small>'+lab+' · Your answer: '+(a<0?"none":"("+L[a]+") "+q[1][a])+' · Correct: ('+L[q[2]]+') '+q[1][q[2]]+'</small>';rv.appendChild(d)});
+const tot=c*4-w;$("rn").textContent=S.name+(auto?" · Auto-submitted after leaving the test screen 3 times":"");$("rs").textContent=tot;
+$("st").innerHTML=[["Correct",c],["Wrong",w],["Not answered",sk],["Genetics",g+" / 80"],["Vectors",v+" / 80"]].map(x=>'<div class="stat"><b>'+x[1]+'</b>'+x[0]+'</div>').join("");
+const ans=S.a.map((a,i)=>(i+1)+(a<0?"-":L[a])).join(" ");
+const txt="NEET Practice Test: Genetics and Vectors\nName: "+S.name+"\nScore: "+tot+"/160 (Correct "+c+", Wrong "+w+", Not answered "+sk+")\nGenetics: "+g+"/80, Vectors: "+v+"/80\nAnswers: "+ans;
+const fin=txt+"\nScreen-leave warnings: "+S.warn+"/3"+(auto?" (auto-submitted)":"");$("rt").value=fin;$("wa").href="https://wa.me/?text="+encodeURIComponent(fin)}
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("rt").value);$("cm").textContent="Copied. Paste it into a message to your teacher."}catch(e){$("rt").select();$("cm").textContent="Select the text above and copy it."}};
+</script>
+</body>
+</html>
