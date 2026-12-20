@@ -98,6 +98,7 @@ textarea{width:100%;min-height:86px;font:.85rem ui-monospace,Menlo,Consolas,mono
 <div class="big" id="rs"></div>
 <div class="sub">out of 160</div>
 <div class="stats" id="st"></div>
+<div class="sub" id="sent" role="status"></div>
 </div>
 <div class="card" style="margin-top:12px">
 <b>Send your result to your teacher</b>
@@ -157,7 +158,13 @@ const Q=[
 ["If |A + B| = |A − B|, the angle between A and B is:",["0°","90°","180°","45°"],1],
 ["A projectile launched at 45° with speed 20 m/s (g = 10 m/s<sup>2</sup>) has a range of:",["20 m","40 m","10 m","80 m"],1]
 ];
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxA64Zu1bkiAsuCCfzzn7PqX8eJs9KFqJVnzF1FDcHei4UwDhfwG1qFYdAa8Ik_Pxq5/exec";/* paste your Google Apps Script Web app URL between the quotes */
 const L="abcd",$=id=>document.getElementById(id);
+function send(p){const el=$("sent");if(!SCRIPT_URL){el.textContent="";return}
+el.textContent="Sending your result to your teacher…";
+fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)})
+.then(()=>{el.textContent="Your result has been sent to your teacher.";el.style.color="var(--ok)"})
+.catch(()=>{el.textContent="Could not send automatically. Please use Copy result or Share on WhatsApp below.";el.style.color="var(--bad)"})}
 const S={i:0,a:Array(40).fill(-1),m:Array(40).fill(false),v:Array(40).fill(false),name:"",warn:0,last:0,done:false};
 const sec=i=>i<20?"Section A: Genetics":"Section B: Vectors";
 function pal(){const p=$("pal");p.innerHTML="";Q.forEach((_,i)=>{const b=document.createElement("button");b.textContent=i+1;
@@ -189,7 +196,8 @@ const tot=c*4-w;$("rn").textContent=S.name+(auto?" · Auto-submitted after leavi
 $("st").innerHTML=[["Correct",c],["Wrong",w],["Not answered",sk],["Genetics",g+" / 80"],["Vectors",v+" / 80"]].map(x=>'<div class="stat"><b>'+x[1]+'</b>'+x[0]+'</div>').join("");
 const ans=S.a.map((a,i)=>(i+1)+(a<0?"-":L[a])).join(" ");
 const txt="NEET Practice Test: Genetics and Vectors\nName: "+S.name+"\nScore: "+tot+"/160 (Correct "+c+", Wrong "+w+", Not answered "+sk+")\nGenetics: "+g+"/80, Vectors: "+v+"/80\nAnswers: "+ans;
-const fin=txt+"\nScreen-leave warnings: "+S.warn+"/3"+(auto?" (auto-submitted)":"");$("rt").value=fin;$("wa").href="https://wa.me/?text="+encodeURIComponent(fin)}
+const fin=txt+"\nScreen-leave warnings: "+S.warn+"/3"+(auto?" (auto-submitted)":"");$("rt").value=fin;$("wa").href="https://wa.me/?text="+encodeURIComponent(fin);
+send({name:S.name,score:tot,correct:c,wrong:w,skipped:sk,genetics:g,vectors:v,warnings:S.warn,auto:!!auto,answers:ans})}
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("rt").value);$("cm").textContent="Copied. Paste it into a message to your teacher."}catch(e){$("rt").select();$("cm").textContent="Select the text above and copy it."}};
 </script>
 </body>
