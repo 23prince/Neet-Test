@@ -160,10 +160,14 @@ const Q=[
 ];
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxA64Zu1bkiAsuCCfzzn7PqX8eJs9KFqJVnzF1FDcHei4UwDhfwG1qFYdAa8Ik_Pxq5/exec";/* paste your Google Apps Script Web app URL between the quotes */
 const L="abcd",$=id=>document.getElementById(id);
-function send(p){const el=$("sent");if(!SCRIPT_URL){el.textContent="";return}
+const WEB3_KEY="1aa9488c-37ee-4391-984c-acd27e64671d";
+function send(p){const el=$("sent");
 el.textContent="Sending your result to your teacher…";
-fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)})
-.then(()=>{el.textContent="Your result has been sent to your teacher.";el.style.color="var(--ok)"})
+fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+body:JSON.stringify({access_key:WEB3_KEY,subject:"NEET Test: "+p.name+" scored "+p.score+"/160",from_name:"NEET Test",
+name:p.name,score:p.score+"/160",correct:p.correct,wrong:p.wrong,not_answered:p.skipped,
+genetics:p.genetics+"/80",vectors:p.vectors+"/80",warnings:p.warnings+"/3",auto_submitted:p.auto?"Yes":"No",answers:p.answers})})
+.then(r=>r.json()).then(j=>{if(!j.success)throw 0;el.textContent="Your result has been sent to your teacher.";el.style.color="var(--ok)"})
 .catch(()=>{el.textContent="Could not send automatically. Please use Copy result or Share on WhatsApp below.";el.style.color="var(--bad)"})}
 const S={i:0,a:Array(40).fill(-1),m:Array(40).fill(false),v:Array(40).fill(false),name:"",warn:0,last:0,done:false};
 const sec=i=>i<20?"Section A: Genetics":"Section B: Vectors";
