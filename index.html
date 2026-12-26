@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>NEET Practice Test: Genetics and Vectors</title>
-<meta name="claude:search" content="An online NEET practice test with 40 multiple-choice questions: 20 on genetics (biology) and 20 on vectors (physics). Candidates enter their name, answer with screen-leave monitoring, and get a score at submission with +4 for correct and −1 for wrong answers, plus a review of every answer. Similar to a mock test or OMR-style exam.">
+<title>NEET Practice Test: Biology, Chemistry and Physics</title>
+<meta name="claude:search" content="An online NEET practice test with 120 multiple-choice questions: 60 biology (molecular basis of inheritance, biotechnology), 30 chemistry (mole concept, periodicity) and 30 physics (kinematics, ray optics). Candidates get a score at submission with +4 for correct and −1 for wrong answers, with screen-leave monitoring.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f4f7fb;--card:#fff;--ink:#14243a;--mute:#5a6b82;--line:#d3dce8;--accent:#1f4e8c;--ok:#1b7f4b;--bad:#b3261e;--mark:#b7791f;--okbg:#e3f4ea;--badbg:#fbe7e5;
@@ -59,10 +59,11 @@ textarea{width:100%;min-height:86px;font:.85rem ui-monospace,Menlo,Consolas,mono
 <div class="wrap">
 
 <section id="start" class="card">
-<h1>NEET Practice Test: Genetics and Vectors</h1>
-<p class="sub">40 questions · Genetics (Q1–20) and Vectors (Q21–40)</p>
+<h1>NEET Practice Test: Biology, Chemistry and Physics</h1>
+<p class="sub">120 questions · Biology (Q1–60), Chemistry (Q61–90), Physics (Q91–120)</p>
+<p class="sub">Biology: Molecular Basis of Inheritance, Biotechnology · Chemistry: Mole Concept, Periodicity · Physics: Kinematics, Ray Optics</p>
 <ul class="rules">
-<li>Correct answer: +4 marks. Wrong answer: −1 mark. Unanswered: 0. Maximum: 160.</li>
+<li>Correct answer: +4 marks. Wrong answer: −1 mark. Unanswered: 0. Maximum: 480.</li>
 <li>You can change answers, mark questions for review, and jump to any question.</li>
 <li>Stay on this screen. Switching tabs or apps counts as malpractice: you get a warning each time, and the test submits automatically the 3rd time.</li>
 <li>Your score appears right after you submit.</li>
@@ -96,7 +97,7 @@ textarea{width:100%;min-height:86px;font:.85rem ui-monospace,Menlo,Consolas,mono
 <div class="card score">
 <div id="rn" class="sub"></div>
 <div class="big" id="rs"></div>
-<div class="sub">out of 160</div>
+<div class="sub">out of <span id="mx"></span></div>
 <div class="stats" id="st"></div>
 <div class="sub" id="sent" role="status"></div>
 </div>
@@ -117,66 +118,147 @@ textarea{width:100%;min-height:86px;font:.85rem ui-monospace,Menlo,Consolas,mono
 
 <script>
 const Q=[
-["The F<sub>2</sub> phenotypic ratio in incomplete dominance is:",["3:1","1:2:1","9:3:3:1","1:1"],1],
-["A test cross is made by crossing F<sub>1</sub> with:",["homozygous dominant","homozygous recessive","heterozygous","F<sub>2</sub>"],1],
-["The F<sub>2</sub> phenotypic ratio of a dihybrid cross is:",["9:3:3:1","1:2:1","3:1","1:1:1:1"],0],
-["Parents with blood groups A and B have a child with group O. Their genotypes are:",["I<sup>A</sup>I<sup>A</sup> × I<sup>B</sup>I<sup>B</sup>","I<sup>A</sup>i × I<sup>B</sup>i","I<sup>A</sup>i × I<sup>B</sup>I<sup>B</sup>","I<sup>A</sup>I<sup>B</sup> × ii"],1],
-["A carrier mother marries a normal man. The chance of haemophilia in sons is:",["0%","25%","50%","100%"],2],
-["Turner’s syndrome has the karyotype:",["47, XXY","45, XO","47, XXX","47, +21"],1],
-["Klinefelter’s syndrome has the karyotype:",["45, XO","47, XXY","47, XYY","46, XX"],1],
-["Down’s syndrome is caused by:",["trisomy 21","trisomy 18","monosomy X","trisomy 13"],0],
-["Sickle cell anaemia results from the substitution of which amino acid at the 6th position of the β-chain?",["Val by Glu","Glu by Val","Gly by Ala","Lys by Glu"],1],
-["Hershey and Chase used which radioisotopes to label DNA and protein respectively?",["<sup>32</sup>P and <sup>35</sup>S","<sup>15</sup>N and <sup>14</sup>N","<sup>14</sup>C and <sup>3</sup>H","<sup>35</sup>S and <sup>32</sup>P"],0],
-["In the Meselson–Stahl experiment, <sup>15</sup>N-labelled <i>E. coli</i> were shifted to <sup>14</sup>N medium. After two generations, the DNA was:",["all hybrid","all light","50% light, 50% hybrid","all heavy"],2],
-["Okazaki fragments are joined by:",["DNA polymerase","helicase","DNA ligase","primase"],2],
-["The start codon and the stop codons are, respectively:",["AUG; UAA, UAG, UGA","UAA; AUG","GUG; UAG","AUG; AAA"],0],
-["In the lac operon, the inducer is:",["glucose","lactose / allolactose","repressor","β-galactosidase"],1],
-["Phenylketonuria is inherited as:",["autosomal recessive","autosomal dominant","X-linked recessive","Y-linked"],0],
-["Genes show a lower recombination frequency when they are:",["far apart","on different chromosomes","tightly linked","on sex chromosomes"],2],
-["One gene affecting multiple traits is called:",["epistasis","pleiotropy","codominance","polygenic inheritance"],1],
-["For a polygenic trait controlled by 3 gene pairs, the number of phenotypic classes is:",["3","5","7","9"],2],
-["DNA fingerprinting is based on:",["VNTRs","rRNA","histones","plasmids"],0],
-["The Human Genome Project found that the human genome has about:",["3 billion bp","30 million bp","3 million bp","300 billion bp"],0],
-["Two equal vectors of magnitude A act at 60°. The resultant is:",["A","√2 A","√3 A","2A"],2],
-["The maximum and minimum resultants of 3 N and 4 N forces are:",["7 N, 1 N","5 N, 1 N","7 N, 0","12 N, 1 N"],0],
-["If A·B = 0, the two vectors are:",["parallel","perpendicular","antiparallel","equal"],1],
-["For |A| = 3, |B| = 4 and angle 30° between them, |A × B| =",["6","12","6√3","3"],0],
-["The angle between A = î + ĵ and B = î − ĵ is:",["0°","45°","90°","180°"],2],
-["The unit vector along 3î + 4ĵ is:",["(3î+4ĵ)/5","(3î+4ĵ)/7","3î+4ĵ","(4î+3ĵ)/5"],0],
-["The magnitude of 2î + 3ĵ + 6k̂ is:",["5","7","11","49"],1],
-["The horizontal range of a projectile (same speed) is maximum at an angle of:",["30°","45°","60°","90°"],1],
-["Two projectiles are launched at θ and (90° − θ) with the same speed. The ratio of their maximum heights is:",["tan θ","tan<sup>2</sup>θ","cot θ","1"],1],
-["A boat steers perpendicular to the bank at 5 m/s in a river flowing at 3 m/s, 100 m wide. The crossing time and drift are:",["20 s, 60 m","25 s, 75 m","20 s, 100 m","33 s, 60 m"],0],
-["A man walks at 4 km/h in rain falling vertically at 3 km/h. The speed of rain relative to him is:",["1 km/h","5 km/h","7 km/h","12 km/h"],1],
-["If r = î and F = ĵ, the torque r × F is:",["k̂","−k̂","0","î"],0],
-["The work done by F = 2î + 3ĵ over a displacement d = 4î is:",["8 J","12 J","20 J","0"],0],
-["Three vectors represented by the sides of a triangle taken in the same order have a resultant that is:",["maximum","zero","twice one side","cannot say"],1],
-["If |A| = |B|, then (A + B) is ______ to (A − B):",["parallel","perpendicular","antiparallel","at 45°"],1],
-["A × A =",["A<sup>2</sup>","1","0 (null vector)","2A"],2],
-["A vector of magnitude 10 units at 30° to the x-axis has x and y components:",["5√3, 5","5, 5√3","10, 0","5, 5"],0],
-["The resultant of 8 N and 6 N forces acting at 90° is:",["2 N","10 N","14 N","48 N"],1],
-["If |A + B| = |A − B|, the angle between A and B is:",["0°","90°","180°","45°"],1],
-["A projectile launched at 45° with speed 20 m/s (g = 10 m/s<sup>2</sup>) has a range of:",["20 m","40 m","10 m","80 m"],1]
-];
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxA64Zu1bkiAsuCCfzzn7PqX8eJs9KFqJVnzF1FDcHei4UwDhfwG1qFYdAa8Ik_Pxq5/exec";/* paste your Google Apps Script Web app URL between the quotes */
+["Which of the following is <b>NOT</b> a feature of the DNA double helix proposed by Watson and Crick?",["The two strands are antiparallel","A pairs with T through two hydrogen bonds","The pitch of the helix is 3.4 nm","Each turn of the helix has 5 base pairs"],3],
+["If the distance between two consecutive base pairs is 0.34 nm and a diploid human cell has 6.6 × 10<sup>9</sup> bp, the approximate length of its DNA is:",["0.22 m","22 m","2.2 cm","2.2 m"],3],
+["In Griffith’s experiment, mice died after injection of:<br>(i) live S strain (ii) live R strain (iii) heat-killed S strain (iv) heat-killed S strain + live R strain",["(i) and (ii) only","(i) and (iv) only","(ii) and (iii) only","(iii) and (iv) only"],1],
+["In the Hershey–Chase experiment, after blending and centrifugation, the bacterial pellet contained radioactivity from:",["<sup>35</sup>S-labelled protein","both <sup>35</sup>S and <sup>32</sup>P","neither <sup>35</sup>S nor <sup>32</sup>P","<sup>32</sup>P-labelled DNA"],3],
+["Meselson and Stahl separated DNA molecules of different densities using:",["agarose gel electrophoresis","paper chromatography","CsCl density gradient centrifugation","X-ray diffraction"],2],
+["During DNA replication, the leading strand is synthesised:",["in the 3′→5′ direction, continuously","in the 5′→3′ direction, as Okazaki fragments","in the 3′→5′ direction, as short fragments","in the 5′→3′ direction, continuously"],3],
+["In <i>E. coli</i>, DNA replication starts at a specific site called:",["promoter","terminator","ori","operator"],2],
+["A double-stranded DNA sample contains 30% adenine. The percentage of guanine in it is:",["30%","20%","40%","60%"],1],
+["A DNA segment of 1000 base pairs contains 20% cytosine. The number of adenine nucleotides in it is:",["300","400","1200","600"],3],
+["Which of the following is correct for a nucleosome?",["The histone octamer is negatively charged","H1 histone is part of the octamer core","Nucleosomes are present only in prokaryotes","A histone octamer is wrapped by about 200 bp of negatively charged DNA"],3],
+["Euchromatin is:",["densely packed and transcriptionally inactive","loosely packed, light-stained and transcriptionally active","densely packed and transcriptionally active","loosely packed and transcriptionally inactive"],1],
+["In eukaryotes, RNA polymerase I transcribes:",["rRNAs (28S, 18S and 5.8S)","mRNA","tRNA, 5S rRNA and snRNAs","hnRNA"],0],
+["Termination of transcription in bacteria is brought about by:",["ρ (rho) factor","σ (sigma) factor","TFIID","α subunit of RNA polymerase"],0],
+["The template strand of a gene reads 3′-ATGCATGC-5′. The mRNA transcribed from it will be:",["5′-ATGCATGC-3′","5′-TACGTACG-3′","5′-UACGUACG-3′","3′-UACGUACG-5′"],2],
+["Which of the following is <b>NOT</b> a step in the processing of hnRNA into mRNA in eukaryotes?",["Capping at the 5′ end","Tailing at the 3′ end","Splicing out of introns","Removal of exons"],3],
+["Which of the following is <b>NOT</b> a feature of the genetic code?",["It is degenerate","It is unambiguous","It is overlapping","It is nearly universal"],2],
+["Out of the 64 possible codons, the number that code for amino acids is:",["64","60","61","20"],2],
+["Deletion of three consecutive bases from the middle of a gene is most likely to cause:",["loss of one amino acid without altering the rest of the reading frame","a frame-shift mutation","a change in all amino acids after the deletion","no change in the protein"],0],
+["The anticodon of the tRNA that carries methionine is:",["AUG","TAC","UAG","UAC"],3],
+["Peptide bond formation during translation in bacteria is catalysed by:",["aminoacyl-tRNA synthetase","23S rRNA acting as a ribozyme","elongation factor Tu","DNA polymerase"],1],
+["Activation of amino acids in the cytoplasm requires:",["GTP and peptidyl transferase","ATP and RNA polymerase","GTP and DNA ligase","ATP and aminoacyl-tRNA synthetase"],3],
+["In the absence of lactose, the lac operon remains switched off because:",["the repressor binds to the operator and blocks RNA polymerase","the repressor binds to the promoter","the <i>i</i> gene is deleted","β-galactosidase is absent"],0],
+["In the lac operon, the <i>y</i> gene codes for:",["β-galactosidase","permease","transacetylase","repressor protein"],1],
+["According to the Human Genome Project, the chromosome with the most genes and the one with the fewest genes are respectively:",["chromosome 1 and 21","chromosome X and Y","chromosome 1 and Y","chromosome 21 and Y"],2],
+["Single-base differences in DNA sequence between individuals, useful for tracing human history, are called:",["expressed sequence tags","VNTRs","SNPs (single nucleotide polymorphisms)","sequence annotations"],2],
+["In the Human Genome Project, identifying all the genes that are expressed as RNA is called:",["expressed sequence tags (ESTs) approach","sequence annotation","SNP mapping","DNA fingerprinting"],0],
+["In DNA fingerprinting, DNA fragments are separated by ___ and transferred to a nylon membrane by ___:",["gel electrophoresis; Southern blotting","centrifugation; Northern blotting","gel electrophoresis; Western blotting","chromatography; Southern blotting"],0],
+["<b>Statement I:</b> Prokaryotic mRNA is often polycistronic.<br><b>Statement II:</b> Eukaryotic genes contain introns, so their primary transcript must be spliced.",["Both Statement I and Statement II are correct","Only Statement I is correct","Only Statement II is correct","Both Statement I and Statement II are incorrect"],0],
+["<b>Assertion (A):</b> Okazaki fragments are formed on the lagging strand.<br><b>Reason (R):</b> DNA polymerase can add nucleotides only in the 5′→3′ direction.",["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],0],
+["Match Column I with Column II:<br>(A) Okazaki fragments (B) Rho factor (C) Aminoacyl-tRNA synthetase (D) Peptidyl transferase<br>(i) Termination of transcription (ii) Lagging strand (iii) Charging of tRNA (iv) Peptide bond formation",["A-ii, B-i, C-iii, D-iv","A-i, B-ii, C-iii, D-iv","A-ii, B-iii, C-i, D-iv","A-iv, B-i, C-iii, D-ii"],0],
+["Cohen and Boyer constructed the first recombinant DNA by linking an antibiotic-resistance gene with a plasmid of:",["<i>Escherichia coli</i>","<i>Agrobacterium tumefaciens</i>","<i>Salmonella typhimurium</i>","<i>Bacillus thuringiensis</i>"],2],
+["EcoRI recognises the sequence 5′-GAATTC-3′ and cuts between G and A on both strands. The ends produced are:",["blunt ends","sticky ends with 3′ overhangs","sticky ends with 5′ overhangs","ends that cannot be joined by ligase"],2],
+["Which of the following sequences is palindromic in a DNA double helix?",["5′-GGATCT-3′","5′-GAATTG-3′","5′-GAATTC-3′","5′-ACGGCA-3′"],2],
+["The origin of replication (ori) in a cloning vector is required for:",["controlling the copy number of the linked DNA","selection of transformants","cutting the vector","inserting the foreign gene"],0],
+["In the cloning vector pBR322, <i>rop</i> codes for:",["tetracycline resistance","ampicillin resistance","proteins involved in replication of the plasmid","β-galactosidase"],2],
+["A foreign DNA is inserted into the BamHI site of the <i>tet</i><sup>R</sup> gene of pBR322. Transformants carrying the recombinant plasmid will be:",["ampicillin-resistant and tetracycline-sensitive","ampicillin-resistant and tetracycline-resistant","ampicillin-sensitive and tetracycline-resistant","ampicillin-sensitive and tetracycline-sensitive"],0],
+["In blue–white screening, recombinant colonies are ___ because of insertional inactivation of ___:",["blue; β-galactosidase","white; the ampicillin-resistance gene","white; β-galactosidase","blue; the tetracycline-resistance gene"],2],
+["The Ti plasmid of <i>Agrobacterium tumefaciens</i> is made suitable as a cloning vector by:",["adding oncogenes to it","removing its origin of replication","adding retroviral genes","disarming it, i.e., removing the tumour-inducing genes"],3],
+["To make bacterial cells competent for taking up recombinant DNA, they are treated with ___ and then given a heat shock at 42°C:",["ice-cold sodium chloride","divalent cations such as calcium","ethidium bromide","potassium chloride only"],1],
+["In agarose gel electrophoresis, DNA fragments move towards the:",["cathode, because they are negatively charged","anode, because they are negatively charged","anode, because they are positively charged","cathode, because they are positively charged"],1],
+["The enzyme used in PCR because it remains active during the high-temperature denaturation step is:",["<i>Taq</i> polymerase from <i>Thermus aquaticus</i>","DNA ligase from <i>E. coli</i>","reverse transcriptase","a restriction endonuclease"],0],
+["The correct sequence of steps in one PCR cycle is:",["annealing → denaturation → extension","extension → annealing → denaturation","denaturation → annealing → extension","denaturation → extension → annealing"],2],
+["Starting from a single DNA molecule, the number of copies of the target DNA after 5 PCR cycles is:",["10","32","25","64"],1],
+["In a stirred-tank bioreactor, the sparger is used to:",["bubble sterile air through the culture","remove foam","record the pH","heat the medium"],0],
+["To isolate DNA from bacteria, plant cells and fungi, the enzymes used respectively to break the cell wall are:",["cellulase, lysozyme, chitinase","chitinase, cellulase, lysozyme","lysozyme, chitinase, cellulase","lysozyme, cellulase, chitinase"],3],
+["The <i>cry</i>IAb gene of <i>Bacillus thuringiensis</i> produces a toxin effective against:",["corn borer","cotton bollworms","nematodes","beetles"],0],
+["<b>Statement I:</b> Bt toxin is produced by <i>Bacillus thuringiensis</i> as an inactive protoxin.<br><b>Statement II:</b> The protoxin is converted into active toxin in the alkaline pH of the insect gut.",["Both Statement I and Statement II are correct","Only Statement I is correct","Only Statement II is correct","Both Statement I and Statement II are incorrect"],0],
+["Tobacco plants were protected from the nematode <i>Meloidogyne incognita</i> by RNA interference. The mechanism involved:",["production of Bt toxin by the host plant","insertion of the <i>cry</i> gene into the nematode","silencing of a nematode-specific mRNA by complementary dsRNA produced in the host","overexpression of a protease in the host"],2],
+["Golden rice has been genetically engineered to be rich in:",["vitamin C","vitamin B<sub>12</sub>","β-carotene","iron"],2],
+["Which of the following is true about mature human insulin?",["The A and B chains are joined by disulphide bridges and the C peptide is removed","It is a single chain that contains the C peptide","The A and B chains are joined by peptide bonds only","The C peptide is part of the mature hormone"],0],
+["In the first clinical gene therapy for ADA deficiency, the functional ADA cDNA was introduced into:",["lymphocytes grown in culture, using a retroviral vector","red blood cells, using a bacterial plasmid","neurons, using adenovirus","epithelial cells, using the Ti plasmid"],0],
+["Early detection of a pathogen by ELISA is based on the principle of:",["polymerase chain reaction","antigen–antibody interaction","restriction digestion","DNA–DNA hybridisation"],1],
+["Rosie, the first transgenic cow, produced milk enriched with:",["human insulin","human α-lactalbumin","bovine growth hormone","human growth hormone"],1],
+["The use of bio-resources by multinational companies without proper authorisation from the countries and people concerned is called:",["bioremediation","biofortification","biomagnification","biopiracy"],3],
+["In India, the validity of GM research and the safety of introducing GM organisms for public use is decided by:",["ICMR","GEAC","CSIR","UGC"],1],
+["Low concentrations of HIV in a suspected AIDS patient can be detected early by:",["karyotyping","paper chromatography","centrifugation","PCR"],3],
+["A radioactive single-stranded DNA used to detect a complementary mutated gene in a cell clone is called a:",["vector","probe","primer","plasmid"],1],
+["<b>Assertion (A):</b> Human insulin produced by rDNA technology does not cause the allergic reactions seen with insulin from animal sources.<br><b>Reason (R):</b> Recombinant insulin is identical to human insulin and does not provoke an immune response.",["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],0],
+["Match Column I with Column II:<br>(A) Cry IAb (B) ADA deficiency (C) Rosie (D) RNAi<br>(i) Corn borer (ii) Gene therapy (iii) Human α-lactalbumin (iv) <i>Meloidogyne incognita</i>",["A-ii, B-i, C-iii, D-iv","A-i, B-ii, C-iii, D-iv","A-i, B-iii, C-ii, D-iv","A-iv, B-ii, C-iii, D-i"],1],
+["Transgenic mice are used for testing the safety of:",["antibiotics","pesticides only","polio vaccine","insulin only"],2],
+["The number of molecules in 4.4 g of CO<sub>2</sub> is:",["6.022 × 10<sup>23</sup>","3.011 × 10<sup>22</sup>","6.022 × 10<sup>22</sup>","1.204 × 10<sup>23</sup>"],2],
+["The mass of one molecule of water is approximately:",["1.8 × 10<sup>−22</sup> g","3.0 × 10<sup>−23</sup> g","6.0 × 10<sup>−23</sup> g","1.8 × 10<sup>−23</sup> g"],1],
+["A compound contains 40% carbon, 6.7% hydrogen and 53.3% oxygen by mass. Its empirical formula is:",["C<sub>2</sub>H<sub>4</sub>O","CHO","CH<sub>2</sub>O","C<sub>2</sub>H<sub>2</sub>O"],2],
+["A compound has empirical formula CH<sub>2</sub>O and molar mass 180 g mol<sup>−1</sup>. Its molecular formula is:",["C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>","C<sub>4</sub>H<sub>8</sub>O<sub>4</sub>","C<sub>6</sub>H<sub>6</sub>O<sub>6</sub>","C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>"],3],
+["10 g of H<sub>2</sub> reacts with 64 g of O<sub>2</sub> to form water. The mass of water formed is:",["72 g","90 g","54 g","144 g"],0],
+["The molarity of a solution containing 4 g of NaOH (molar mass 40 g mol<sup>−1</sup>) in 500 mL of solution is:",["0.2 M","0.1 M","0.4 M","2.0 M"],0],
+["The molality of a solution containing 36 g of glucose (molar mass 180 g mol<sup>−1</sup>) in 400 g of water is:",["0.2 m","0.5 m","1.0 m","0.05 m"],1],
+["The mole fraction of ethanol in a solution of 46 g ethanol (C<sub>2</sub>H<sub>5</sub>OH) and 54 g water is:",["0.33","0.50","0.75","0.25"],3],
+["The volume of 5 M H<sub>2</sub>SO<sub>4</sub> required to prepare 500 mL of 0.1 M H<sub>2</sub>SO<sub>4</sub> is:",["5 mL","25 mL","10 mL","50 mL"],2],
+["The mass of CaCO<sub>3</sub> that must be heated to obtain 11.2 L of CO<sub>2</sub> at STP is (Ca = 40, C = 12, O = 16):",["50 g","25 g","100 g","10 g"],0],
+["The number of electrons in 1.8 mL of water (density 1 g mL<sup>−1</sup>) is:",["6.022 × 10<sup>22</sup>","6.022 × 10<sup>24</sup>","6.022 × 10<sup>23</sup>","3.011 × 10<sup>23</sup>"],2],
+["The total number of atoms in 0.1 mol of NH<sub>3</sub> is:",["6.0 × 10<sup>22</sup>","2.4 × 10<sup>23</sup>","1.2 × 10<sup>23</sup>","4.8 × 10<sup>23</sup>"],1],
+["Two oxides of carbon contain 27.27% and 42.86% carbon respectively. This illustrates the law of:",["multiple proportions","constant composition","reciprocal proportions","Gay-Lussac’s law of combining volumes"],0],
+["The sum 12.11 + 18.0 + 1.012, expressed with the correct number of significant figures, is:",["31.122","31.12","31.1","31"],2],
+["<b>Statement I:</b> Molality of a solution does not change with temperature.<br><b>Statement II:</b> Molarity of a solution changes with temperature because volume depends on temperature.",["Both Statement I and Statement II are correct","Only Statement I is correct","Only Statement II is correct","Both Statement I and Statement II are incorrect"],0],
+["An element with atomic number 119, when discovered, would be placed in:",["group 18, period 8","group 2, period 7","group 1, period 7","group 1, period 8"],3],
+["Among the following species, the one with the smallest radius is:",["O<sup>2−</sup>","F<sup>−</sup>","Na<sup>+</sup>","Mg<sup>2+</sup>"],3],
+["The correct order of first ionisation enthalpy is:",["Li &lt; Be &lt; B &lt; C &lt; N &lt; O &lt; F &lt; Ne","Li &lt; Be &lt; B &lt; C &lt; O &lt; N &lt; F &lt; Ne","Li &lt; B &lt; Be &lt; C &lt; N &lt; O &lt; F &lt; Ne","Li &lt; B &lt; Be &lt; C &lt; O &lt; N &lt; F &lt; Ne"],3],
+["Which of the following halogens has the most negative electron gain enthalpy?",["F","Cl","Br","I"],1],
+["The correct order of electronegativity is:",["F &gt; O &gt; Cl &gt; N","Cl &gt; F &gt; O &gt; N","F &gt; O &gt; N &gt; Cl","F &gt; Cl &gt; O &gt; N"],0],
+["Which of the following is isoelectronic with Ar?",["Mg<sup>2+</sup>","Ca<sup>2+</sup>","Na<sup>+</sup>","Al<sup>3+</sup>"],1],
+["Lithium shows a diagonal relationship with:",["Na","Mg","Al","Be"],1],
+["The first ionisation enthalpy of Al is lower than that of Mg because:",["the outermost electron of Al is in a 3p orbital, which is better shielded and less penetrating than 3s","Al is larger than Mg","Al has a half-filled 3p subshell","Mg has a lower nuclear charge than Al"],0],
+["Which of the following oxides is amphoteric?",["Al<sub>2</sub>O<sub>3</sub>","Na<sub>2</sub>O","MgO","SiO<sub>2</sub>"],0],
+["Lanthanoid contraction is caused by:",["poor shielding of nuclear charge by 4f electrons","good shielding by 4f electrons","an increase in the number of shells","increased screening by 5d electrons"],0],
+["An element has the electronic configuration [Ar]3d<sup>5</sup>4s<sup>2</sup>. Its group and period are:",["group 5, period 4","group 7, period 4","group 7, period 3","group 2, period 4"],1],
+["An element X has successive ionisation enthalpies (kJ mol<sup>−1</sup>) of 738, 1450, 7730 and 10500. X is most likely:",["Mg","Na","Al","Si"],0],
+["Which of the following has a positive electron gain enthalpy?",["Cl","S","Ne","Br"],2],
+["Which of the following ions has the largest radius?",["Na<sup>+</sup>","K<sup>+</sup>","Mg<sup>2+</sup>","Ca<sup>2+</sup>"],1],
+["<b>Assertion (A):</b> Noble gases have the largest atomic radii in their respective periods.<br><b>Reason (R):</b> Noble gas radii are measured as van der Waals radii, which are larger than covalent radii.",["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],0],
+["A body starts from rest with a uniform acceleration of 2 m s<sup>−2</sup>. The distance it covers in the 5th second is:",["9 m","10 m","25 m","16 m"],0],
+["A car moving at 72 km h<sup>−1</sup> is brought to rest with a uniform retardation of 5 m s<sup>−2</sup>. The stopping distance is:",["40 m","20 m","80 m","144 m"],0],
+["A ball is thrown vertically upward with a speed of 20 m s<sup>−1</sup> (g = 10 m s<sup>−2</sup>). The maximum height reached and the total time of flight are:",["40 m, 2 s","20 m, 2 s","20 m, 4 s","40 m, 4 s"],2],
+["A body is dropped from a height h. The distance it falls in the first half of the total time of fall is:",["h/2","h/√2","3h/4","h/4"],3],
+["A swimmer heads perpendicular to the bank at 4 m s<sup>−1</sup> (relative to water) in a river 120 m wide flowing at 3 m s<sup>−1</sup>. The drift downstream is:",["30 m","120 m","150 m","90 m"],3],
+["The horizontal range of a projectile is four times its maximum height. The angle of projection is:",["30°","60°","75°","45°"],3],
+["A projectile is thrown at 60° to the horizontal with a speed of 40 m s<sup>−1</sup> (g = 10 m s<sup>−2</sup>). Its maximum height is:",["30 m","60 m","80 m","20√3 m"],1],
+["The velocity of a particle on a straight line is v = (3t<sup>2</sup> − 6t) m s<sup>−1</sup>. Its displacement from t = 0 to t = 2 s is:",["4 m","−4 m","0","−8 m"],1],
+["The position of a particle is x = (2t<sup>3</sup> − 3t<sup>2</sup>) m. Its acceleration at t = 1 s is:",["0","12 m s<sup>−2</sup>","−6 m s<sup>−2</sup>","6 m s<sup>−2</sup>"],3],
+["A particle moves in a circle of radius 5 m with a constant speed of 10 m s<sup>−1</sup>. The magnitude of its acceleration is:",["2 m s<sup>−2</sup>","50 m s<sup>−2</sup>","10 m s<sup>−2</sup>","20 m s<sup>−2</sup>"],3],
+["Rain falls vertically at 10 m s<sup>−1</sup>. A man runs horizontally at 10 m s<sup>−1</sup>. He must hold his umbrella at what angle to the vertical?",["45°","30°","60°","90°"],0],
+["A car covers the first half of a distance at 40 km h<sup>−1</sup> and the second half at 60 km h<sup>−1</sup>. The average speed for the whole journey is:",["50 km h<sup>−1</sup>","52 km h<sup>−1</sup>","45 km h<sup>−1</sup>","48 km h<sup>−1</sup>"],3],
+["Two bodies are dropped from heights h and 4h. The ratio of their speeds on reaching the ground is:",["1 : 4","1 : 2","1 : 16","1 : √2"],1],
+["The velocity of a particle decreases uniformly from 10 m s<sup>−1</sup> to zero in 5 s. The distance covered in this time is:",["50 m","10 m","5 m","25 m"],3],
+["<b>Assertion (A):</b> The average speed of a particle is never less than the magnitude of its average velocity.<br><b>Reason (R):</b> The distance travelled is always greater than or equal to the magnitude of the displacement.",["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],0],
+["An object is placed 30 cm in front of a concave mirror of focal length 20 cm. The image is formed:",["12 cm in front of the mirror","60 cm behind the mirror","60 cm in front of the mirror","12 cm behind the mirror"],2],
+["A concave mirror forms a real image three times the size of the object at a distance of 40 cm from the mirror. Its focal length is:",["13.3 cm","10 cm","30 cm","20 cm"],1],
+["An object is placed 20 cm in front of a convex mirror of focal length 20 cm. The image is formed:",["10 cm in front of the mirror","10 cm behind the mirror","40 cm behind the mirror","20 cm behind the mirror"],1],
+["A coin lies at the bottom of a tank with 12 cm of water (μ = 4/3). Viewed from above, its apparent depth is:",["16 cm","9 cm","12 cm","6 cm"],1],
+["The critical angle for light going from glass (μ = 1.5) to water (μ = 4/3) is:",["sin<sup>−1</sup>(2/3)","sin<sup>−1</sup>(9/8)","sin<sup>−1</sup>(8/9)","sin<sup>−1</sup>(3/4)"],2],
+["An equilateral prism has refractive index √2. The angle of minimum deviation is:",["30°","15°","45°","60°"],0],
+["A convex lens of focal length 10 cm forms a real image at 30 cm from the lens. The object distance is:",["7.5 cm","30 cm","15 cm","13.3 cm"],2],
+["Two thin lenses of powers +3 D and −1 D are placed in contact. The focal length of the combination is:",["33 cm","50 cm","25 cm","100 cm"],1],
+["A double-convex lens of refractive index 1.5 has both radii of curvature equal to 20 cm. Its focal length is:",["10 cm","40 cm","20 cm","15 cm"],2],
+["A thin convex lens of focal length f is cut into two halves along a plane containing the principal axis. The focal length of each half is:",["f","f/2","2f","4f"],0],
+["A glass lens (μ = 1.5) has a focal length of 10 cm in air. When immersed in water (μ = 4/3), its focal length becomes:",["10 cm","40 cm","20 cm","80 cm"],1],
+["In a compound microscope, the objective has focal length 1 cm and the eyepiece 5 cm. The distance between the second focal point of the objective and the first focal point of the eyepiece is 20 cm. The magnifying power for the final image at infinity is (D = 25 cm):",["50","200","125","100"],3],
+["An astronomical telescope has an objective of focal length 100 cm and an eyepiece of focal length 2 cm. In normal adjustment, its magnifying power and tube length are:",["50 and 102 cm","50 and 98 cm","100 and 102 cm","2 and 98 cm"],0],
+["A myopic person has a far point at 50 cm. The power of the lens needed to see distant objects clearly is:",["+2 D","−0.5 D","+0.5 D","−2 D"],3],
+["<b>Assertion (A):</b> The sky appears blue.<br><b>Reason (R):</b> Blue light is scattered more strongly than red light by air molecules (scattering ∝ 1/λ<sup>4</sup>).",["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],0]];
+const SEC=[["Biology",0,60],["Chemistry",60,90],["Physics",90,120]];
+const N=Q.length,MAX=N*4,si=i=>SEC.findIndex(x=>i>=x[1]&&i<x[2]);
 const L="abcd",$=id=>document.getElementById(id);
 const WEB3_KEY="1aa9488c-37ee-4391-984c-acd27e64671d";
-function send(p){const el=$("sent");
-el.textContent="Sending your result to your teacher…";
+function send(p){const el=$("sent");el.style.color="";el.textContent="Sending your result to your teacher…";
 fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
-body:JSON.stringify({access_key:WEB3_KEY,subject:"NEET Test: "+p.name+" scored "+p.score+"/160",from_name:"NEET Test",
-name:p.name,score:p.score+"/160",correct:p.correct,wrong:p.wrong,not_answered:p.skipped,
-genetics:p.genetics+"/80",vectors:p.vectors+"/80",warnings:p.warnings+"/3",auto_submitted:p.auto?"Yes":"No",answers:p.answers})})
-.then(r=>r.json()).then(j=>{if(!j.success)throw 0;el.textContent="Your result has been sent to your teacher.";el.style.color="var(--ok)"})
-.catch(()=>{el.textContent="Could not send automatically. Please use Copy result or Share on WhatsApp below.";el.style.color="var(--bad)"})}
-const S={i:0,a:Array(40).fill(-1),m:Array(40).fill(false),v:Array(40).fill(false),name:"",warn:0,last:0,done:false};
-const sec=i=>i<20?"Section A: Genetics":"Section B: Vectors";
+body:JSON.stringify({access_key:WEB3_KEY,subject:"NEET Test: "+p.name+" scored "+p.score+"/"+MAX,from_name:"NEET Test",
+name:p.name,score:p.score+"/"+MAX,correct:p.correct,wrong:p.wrong,not_answered:p.skipped,
+sections:p.sections,warnings:p.warnings+"/3",auto_submitted:p.auto?"Yes":"No",answers:p.answers})})
+.then(async r=>{let j={};try{j=await r.json()}catch(e){}
+if(r.ok&&j.success){el.textContent="Your result has been sent to your teacher.";el.style.color="var(--ok)"}
+else throw new Error("Server said: "+(j.message||("HTTP "+r.status)))})
+.catch(e=>{el.textContent="Could not send automatically ("+(e.message||e)+"). Please use Copy result or Share on WhatsApp below.";el.style.color="var(--bad)"})}
+const S={i:0,a:Array(N).fill(-1),m:Array(N).fill(false),v:Array(N).fill(false),name:"",warn:0,last:0,done:false};
+const sec=i=>{const k=si(i);return "Section "+"ABC"[k]+": "+SEC[k][0]};
 function pal(){const p=$("pal");p.innerHTML="";Q.forEach((_,i)=>{const b=document.createElement("button");b.textContent=i+1;
 b.className=(S.a[i]>=0?"ans ":S.v[i]?"seen ":"")+(S.m[i]?"mk ":"")+(i==S.i?"cur":"");b.setAttribute("aria-label","Question "+(i+1));b.onclick=()=>show(i);p.appendChild(b)})}
-function show(i){S.i=i;S.v[i]=true;const q=Q[i];$("sec").textContent=sec(i)+" · Question "+(i+1)+" of 40";$("qt").innerHTML=q[0];
+function show(i){S.i=i;S.v[i]=true;const q=Q[i];$("sec").textContent=sec(i)+" · Question "+(i+1)+" of "+N;$("qt").innerHTML=q[0];
 const o=$("opts");o.innerHTML="";q[1].forEach((t,k)=>{const b=document.createElement("button");b.className="opt"+(S.a[i]==k?" on":"");
 b.innerHTML='<span class="bub">'+L[k].toUpperCase()+'</span><span>'+t+'</span>';b.onclick=()=>{S.a[i]=k;show(i)};o.appendChild(b)});
-$("mk").textContent=S.m[i]?"Remove mark":"Mark for review";$("pv").disabled=i==0;$("nx").disabled=i==39;pal()}
+$("mk").textContent=S.m[i]?"Remove mark":"Mark for review";$("pv").disabled=i==0;$("nx").disabled=i==N-1;pal()}
 function leave(){if(S.done||$("test").hidden)return;const n=Date.now();if(n-S.last<1500)return;S.last=n;S.warn++;$("wc").textContent="Warnings: "+S.warn+"/3";$("wc").classList.add("hot");
 if(S.warn>=3){finish(true);return}
 const r=3-S.warn;$("wt").textContent="Warning "+S.warn+" of 3: you left the test screen. This is treated as malpractice. If you leave "+r+" more time"+(r>1?"s":"")+", your test will be submitted automatically.";$("wv").hidden=false}
@@ -188,20 +270,20 @@ S.name=n;$("who").textContent=n;$("start").hidden=true;$("test").hidden=false;sh
 $("pv").onclick=()=>show(S.i-1);$("nx").onclick=()=>show(S.i+1);
 $("clr").onclick=()=>{S.a[S.i]=-1;show(S.i)};$("mk").onclick=()=>{S.m[S.i]=!S.m[S.i];show(S.i)};
 $("sub").onclick=()=>{const n=S.a.filter(x=>x>=0).length,r=S.m.filter(Boolean).length;
-$("ovt").textContent="You answered "+n+" of 40 questions"+(r?" and marked "+r+" for review":"")+". You can’t change answers after submitting.";$("ov").hidden=false};
+$("ovt").textContent="You answered "+n+" of "+N+" questions"+(r?" and marked "+r+" for review":"")+". You can’t change answers after submitting.";$("ov").hidden=false};
 $("ovn").onclick=()=>$("ov").hidden=true;$("ovy").onclick=()=>finish();
 function finish(auto){if(S.done)return;S.done=true;$("ov").hidden=true;$("wv").hidden=true;$("test").hidden=true;$("res").hidden=false;window.scrollTo(0,0);
-let c=0,w=0,sk=0,g=0,v=0;const rv=$("rv");
+let c=0,w=0,sk=0;const sc=SEC.map(()=>0);const rv=$("rv");
 Q.forEach((q,i)=>{const a=S.a[i],ok=a==q[2];let cls="s",lab="Not answered";
-if(a<0)sk++;else if(ok){c++;cls="c";lab="Correct (+4)";i<20?g+=4:v+=4}else{w++;cls="w";lab="Wrong (−1)";i<20?g-=1:v-=1}
+if(a<0)sk++;else if(ok){c++;cls="c";lab="Correct (+4)";sc[si(i)]+=4}else{w++;cls="w";lab="Wrong (−1)";sc[si(i)]-=1}
 const d=document.createElement("div");d.className="rv "+cls;
 d.innerHTML='<b>Q'+(i+1)+'.</b> '+q[0]+'<br><small>'+lab+' · Your answer: '+(a<0?"none":"("+L[a]+") "+q[1][a])+' · Correct: ('+L[q[2]]+') '+q[1][q[2]]+'</small>';rv.appendChild(d)});
-const tot=c*4-w;$("rn").textContent=S.name+(auto?" · Auto-submitted after leaving the test screen 3 times":"");$("rs").textContent=tot;
-$("st").innerHTML=[["Correct",c],["Wrong",w],["Not answered",sk],["Genetics",g+" / 80"],["Vectors",v+" / 80"]].map(x=>'<div class="stat"><b>'+x[1]+'</b>'+x[0]+'</div>').join("");
+const tot=c*4-w;$("rn").textContent=S.name+(auto?" · Auto-submitted after leaving the test screen 3 times":"");$("rs").textContent=tot;$("mx").textContent=MAX;
+$("st").innerHTML=[["Correct",c],["Wrong",w],["Not answered",sk],...SEC.map((s,k)=>[s[0],sc[k]+" / "+(s[2]-s[1])*4])].map(x=>'<div class="stat"><b>'+x[1]+'</b>'+x[0]+'</div>').join("");
 const ans=S.a.map((a,i)=>(i+1)+(a<0?"-":L[a])).join(" ");
-const txt="NEET Practice Test: Genetics and Vectors\nName: "+S.name+"\nScore: "+tot+"/160 (Correct "+c+", Wrong "+w+", Not answered "+sk+")\nGenetics: "+g+"/80, Vectors: "+v+"/80\nAnswers: "+ans;
+const txt="NEET Practice Test: Biology, Chemistry and Physics\nName: "+S.name+"\nScore: "+tot+"/"+MAX+" (Correct "+c+", Wrong "+w+", Not answered "+sk+")\n"+SEC.map((s,k)=>s[0]+": "+sc[k]+"/"+(s[2]-s[1])*4).join(", ")+"\nAnswers: "+ans;
 const fin=txt+"\nScreen-leave warnings: "+S.warn+"/3"+(auto?" (auto-submitted)":"");$("rt").value=fin;$("wa").href="https://wa.me/?text="+encodeURIComponent(fin);
-send({name:S.name,score:tot,correct:c,wrong:w,skipped:sk,genetics:g,vectors:v,warnings:S.warn,auto:!!auto,answers:ans})}
+send({name:S.name,score:tot,correct:c,wrong:w,skipped:sk,sections:SEC.map((s,k)=>s[0]+" "+sc[k]+"/"+(s[2]-s[1])*4).join(", "),warnings:S.warn,auto:!!auto,answers:ans})}
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("rt").value);$("cm").textContent="Copied. Paste it into a message to your teacher."}catch(e){$("rt").select();$("cm").textContent="Select the text above and copy it."}};
 </script>
 </body>
